@@ -40,4 +40,14 @@ public class CouponController {
   }
   return "redirect:/coupons/activated?success";
  }
+    @PostMapping("/activated/{id}/delete")
+    public String deleteExpired(@PathVariable Long id, Authentication auth) {
+        AppUser user = loggedUser(auth);
+        Activation activation = activations.findByIdAndUserId(id, user.getId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (activation.getOffer().isActive())
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Csak lejárt kupon törölhető.");
+        activations.delete(activation);
+        return "redirect:/coupons/activated?deleted";
+    }
 }

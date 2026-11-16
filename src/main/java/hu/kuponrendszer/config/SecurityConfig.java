@@ -21,7 +21,8 @@ public class SecurityConfig {
    .requestMatchers("/admin/**").hasRole("ADMIN")
    .requestMatchers(HttpMethod.GET,"/coupons","/coupons/activated").hasRole("USER")
    .requestMatchers(HttpMethod.POST,"/coupons/*/activate").hasRole("USER")
-   .requestMatchers("/coupons/**").denyAll()
+                  .requestMatchers(HttpMethod.POST,"/coupons/activated/*/delete").hasRole("USER")
+                  .requestMatchers("/coupons/**").denyAll()
    .anyRequest().authenticated())
    .formLogin(form->form.loginPage("/login").successHandler((req,resp,authentication)->{
     boolean admin=authentication.getAuthorities().stream().anyMatch(a->a.getAuthority().equals("ROLE_ADMIN"));
