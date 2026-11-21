@@ -14,10 +14,21 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
     private final UserRepository users;
     private final PasswordEncoder encoder;
-    public AuthController(UserRepository users, PasswordEncoder encoder) { this.users = users; this.encoder = encoder; }
 
-    @GetMapping("/") public String home() { return "redirect:/coupons"; }
-    @GetMapping("/login") public String login() { return "login"; }
+    public AuthController(UserRepository users, PasswordEncoder encoder) {
+        this.users = users;
+        this.encoder = encoder;
+    }
+
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/coupons";
+    }
+
+    @GetMapping("/login")
+    public String login() {
+        return "login";
+    }
 
     @GetMapping("/register")
     public String registerPage(Model model) {
@@ -28,7 +39,8 @@ public class AuthController {
     @PostMapping("/register")
     public String register(@Valid @ModelAttribute("registerForm") RegisterForm form, BindingResult errors) {
         String email = form.getEmail() == null ? "" : form.getEmail().trim().toLowerCase();
-        if (users.existsByEmail(email)) errors.rejectValue("email", "duplicate", "Ezzel az e-mail-címmel már van fiók.");
+        if (users.existsByEmail(email))
+            errors.rejectValue("email", "duplicate", "Ezzel az e-mail-címmel már van fiók.");
         if (errors.hasErrors()) return "register";
         users.save(new AppUser(form.getName().trim(), email, encoder.encode(form.getPassword())));
         return "redirect:/login?registered";
