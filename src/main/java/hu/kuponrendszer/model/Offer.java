@@ -24,6 +24,8 @@ public class Offer {
     private String category;
     @Column(nullable = false, length = 80)
     private String brand;
+    @Column(nullable = false, length = 20, columnDefinition = "varchar(20) default 'ALL' not null")
+    private String location = "ALL";
 
     public Offer() {
     }
@@ -35,6 +37,16 @@ public class Offer {
         this.expiryDate = expiryDate;
         this.category = category;
         this.brand = brand;
+    }
+
+    public Offer(String title, String description, String code, LocalDate expiryDate, String category, String brand, String location) {
+        this(title, description, code, expiryDate, category, brand);
+        setLocation(location);
+    }
+
+    public void update(String title, String description, String code, LocalDate expiryDate, String category, String brand, String location) {
+        update(title, description, code, expiryDate, category, brand);
+        setLocation(location);
     }
 
     public void update(String title, String description, String code, LocalDate expiryDate, String category, String brand) {
@@ -64,6 +76,12 @@ public class Offer {
 
     public String getCode() {
         return code;
+    }
+
+    public String getLocation() { return location; }
+
+    public void setLocation(String location) {
+        this.location = (location == null || location.isBlank()) ? "ALL" : location;
     }
 
     public LocalDate getExpiryDate() {

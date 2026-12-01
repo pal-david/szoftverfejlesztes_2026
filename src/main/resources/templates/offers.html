@@ -43,16 +43,26 @@
     </div>
     <div th:if="${param.deleted}" class="alert alert-success mt-3">A lejárt kupon törölve.</div>
     <div class="row g-3 my-3">
-        <div class="col-md-8"><label for="search" class="visually-hidden">Kupon keresése</label><input id="search"
+        <div class="col-md-6"><label for="search" class="visually-hidden">Kupon keresése</label><input id="search"
                                                                                                        class="form-control form-control-lg"
                                                                                                        placeholder="🔎 Keresés márka vagy kedvezmény szerint...">
         </div>
-        <div class="col-md-4"><label for="status" class="visually-hidden">Státusz szűrése</label><select id="status"
+        <div class="col-md-3"><label for="status" class="visually-hidden">Státusz szűrése</label><select id="status"
                                                                                                          class="form-select form-select-lg">
             <option value="all">Összes kupon</option>
             <option value="active">Érvényes</option>
             <option value="expired">Lejárt</option>
         </select></div>
+
+        <div class="col-md-3">
+            <select id="location" class="form-select form-select-lg">
+                <option value="all">Minden város</option>
+                <option value="Budapest">Budapest</option>
+                <option value="Debrecen">Debrecen</option>
+                <option value="Nyiregyhaza">Nyíregyháza</option>
+            </select>
+        </div>
+
     </div>
     <div th:if="${selectedTab == 'available' and #lists.isEmpty(offers)}" class="empty-state">Jelenleg nincs elérhető
         ajánlat.
@@ -61,7 +71,7 @@
         kupont. <a th:href="@{/coupons}">Nézd meg az ajánlatokat!</a></div>
     <div id="cards" class="row g-4">
         <div th:if="${selectedTab == 'available'}" th:each="offer : ${offers}" class="col-md-6 col-xl-4 coupon-item"
-             th:attr="data-status='active',data-search=${offer.title + ' ' + offer.description + ' ' + offer.brand + ' ' + offer.category}">
+             th:attr="data-status='active',data-location=${offer.location}, data-search=${offer.title + ' ' + offer.description + ' ' + offer.brand + ' ' + offer.category}">
             <article class="offer-card">
                 <div class="offer-art"><span
                         th:text="${offer.category == 'Szállítás' ? '🚚' : (offer.category == 'Elektronika' ? '💻' : (offer.category == 'Vendéglátás' ? '☕' : (offer.category == 'Tanulás' ? '📚' : (offer.category == 'Sport' ? '🏋️' : '🏷️'))))}">🏷️</span><span
@@ -82,7 +92,7 @@
         </div>
         <div th:if="${selectedTab == 'activated'}" th:each="activation : ${activations}"
              class="col-md-6 col-xl-4 coupon-item" th:with="offer=${activation.offer}"
-             th:attr="data-status=${offer.active} ? 'active' : 'expired',data-search=${offer.title + ' ' + offer.description + ' ' + offer.brand + ' ' + offer.category + ' ' + offer.code}">
+             th:attr="data-status=${offer.active} ? 'active' : 'expired',data-search=${offer.title + ' ' + offer.description + ' ' + offer.brand + ' ' + offer.category + ' ' + offer.code}, data-location=${offer.location}">
             <article class="offer-card">
                 <div class="offer-art"><span>🎟️</span><span class="offer-art-label" th:text="${offer.category}">Kategória</span>
                 </div>

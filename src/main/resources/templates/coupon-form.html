@@ -63,6 +63,16 @@
                 <option value="Vásárlás">Vásárlás</option>
                 <option value="Egyéb">Egyéb</option>
             </select></div>
+            <div class="mb-4"><label for="location" class="form-label">Város</label><select id="location"
+                                                                                           class="form-select"
+                                                                                           th:field="*{location}">
+                <option value="ALL">Minden város</option>
+                <option value="BUDAPEST">Budapest</option>
+                <option value="DEBRECEN">Debrecen</option>
+                <option value="NYIREGYHAZA">Nyíregyháza</option>
+            </select>
+                <div class="text-danger small" th:errors="*{location}"></div>
+            </div>
             <button type="submit" class="btn btn-accent" th:text="${editing} ? 'Módosítás mentése' : 'Közzététel'">
                 Közzététel
             </button>

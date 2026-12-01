@@ -49,7 +49,7 @@ public class AdminCouponController {
             prepare(model, false, null);
             return "coupon-form";
         }
-        offers.save(new Offer(form.getTitle().trim(), form.getDescription().trim(), form.getCode().trim(), form.getExpiryDate(), form.getCategory(), form.getBrand().trim()));
+        offers.save(new Offer(form.getTitle().trim(), form.getDescription().trim(), form.getCode().trim(), form.getExpiryDate(), form.getCategory(), form.getBrand().trim(), form.getLocation()));
         return "redirect:/admin/coupons?added";
     }
 
@@ -63,6 +63,7 @@ public class AdminCouponController {
         f.setExpiryDate(offer.getExpiryDate());
         f.setCategory(offer.getCategory());
         f.setBrand(offer.getBrand());
+        f.setLocation(offer.getLocation());
         model.addAttribute("offerForm", f);
         prepare(model, true, id);
         return "coupon-form";
@@ -75,7 +76,7 @@ public class AdminCouponController {
             prepare(model, true, id);
             return "coupon-form";
         }
-        offer.update(form.getTitle().trim(), form.getDescription().trim(), form.getCode().trim(), form.getExpiryDate(), form.getCategory(), form.getBrand().trim());
+        offer.update(form.getTitle().trim(), form.getDescription().trim(), form.getCode().trim(), form.getExpiryDate(), form.getCategory(), form.getBrand().trim(), form.getLocation());
         offers.save(offer);
         return "redirect:/admin/coupons?updated";
     }

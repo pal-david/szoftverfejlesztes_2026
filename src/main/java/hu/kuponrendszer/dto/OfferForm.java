@@ -24,6 +24,9 @@ public class OfferForm {
     @NotBlank
     @Size(max = 40)
     private String category = "Egyéb";
+    @NotBlank
+    @Pattern(regexp = "ALL|BUDAPEST|DEBRECEN|NYIREGYHAZA")
+    private String location = "ALL";
 
     public String getTitle() {
         return title;
@@ -71,5 +74,13 @@ public class OfferForm {
 
     public void setCategory(String v) {
         category = v;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String v) {
+        location = v;
     }
 }
