@@ -19,13 +19,14 @@
 - ADMIN: `admin@kupon.hu` / `Admin1234!`
 - USER: `demo@kupon.hu` / `Demo1234!`
 
-## H2 adatbázis
-- Konzol: http://localhost:8080/h2-console
-- JDBC URL: `jdbc:h2:file:./data/kuponrendszer;DB_CLOSE_ON_EXIT=FALSE`
-- Felhasználó: `sa`, jelszó: üres (ha az alkalmazás `application.properties` fájljában így szerepel)
-- SQL: `SELECT * FROM OFFERS;`
-- SQL: `SELECT * FROM COUPON_ACTIVATIONS;`
-- SQL: `SELECT a.ID, u.EMAIL, o.TITLE, a.ACTIVATED_AT FROM COUPON_ACTIVATIONS a JOIN APP_USERS u ON a.USER_ID = u.ID JOIN OFFERS o ON a.OFFER_ID = o.ID;`
+## Adatbázis (MySQL)
+- Az alkalmazás egy távoli MySQL adatbázist használ (freedb.tech).
+- A kapcsolat adatai az `application.properties` fájlban vannak
+  (`spring.datasource.url`, `username`, `password`).
+- A táblákat a Hibernate hozza létre és frissíti (`ddl-auto=update`).
+- SQL: `SELECT * FROM offers;`
+- SQL: `SELECT * FROM coupon_activations;`
+- SQL: `SELECT a.id, u.email, o.title, a.activated_at FROM coupon_activations a JOIN app_users u ON a.user_id = u.id JOIN offers o ON a.offer_id = o.id;`
 
 ## Migráció / adatvédelem
 - Az első induláskor, ha nincs `offers` adat, a korábbi `coupons` táblából ajánlatokat állítunk elő kuponkód szerint. A régi kupontulajdonosi hozzárendelés NEM lesz automatikus aktiválás: a felhasználó a katalógusból maga aktivál.
