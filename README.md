@@ -12,7 +12,7 @@
 1. IntelliJ IDEA → File → Open → a `pom.xml`-t tartalmazó **KuponRendszer** mappa.
 2. Java SDK **21**. Maven függőségek betöltése.
 3. A régi KuponRendszer alkalmazást állítsd le, mert mindkettő a 8080-as portot használja.
-4. Futtasd `hu.kuponrendszer.KuponRendszerApplication` osztályt.
+4. Futtasd a `hu.kuponrendszer.KuponRendszerApplication` osztályt.
 5. Nyisd meg: http://localhost:8080
 
 ### Helyi DEMO fiókok (nem éles használatra)
