@@ -79,20 +79,10 @@ INSERT INTO `coupon_activations` (`id`, `user_id`, `offer_id`, `activated_at`) V
 (12,11,9,'2026-11-16 17:19:40');
 
 --
--- Table structure for `coupons`
+-- A régi, üres `coupons` tábla megszűnt; ha még létezik, töröljük.
 --
 
 DROP TABLE IF EXISTS `coupons`;
-CREATE TABLE `coupons` (
-  `id` bigint NOT NULL AUTO_INCREMENT,
-  `category` varchar(40) NOT NULL,
-  `code` varchar(50) NOT NULL,
-  `description` varchar(160) NOT NULL,
-  `expiry_date` date NOT NULL,
-  `title` varchar(90) NOT NULL,
-  `user_id` bigint NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Table structure for `offers`

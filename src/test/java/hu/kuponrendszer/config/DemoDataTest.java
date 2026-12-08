@@ -1,9 +1,7 @@
 package hu.kuponrendszer.config;
 
 import hu.kuponrendszer.model.AppUser;
-import hu.kuponrendszer.model.Coupon;
 import hu.kuponrendszer.model.Offer;
-import hu.kuponrendszer.repository.CouponRepository;
 import hu.kuponrendszer.repository.OfferRepository;
 import hu.kuponrendszer.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -31,15 +29,13 @@ class DemoDataTest {
     @Mock
     OfferRepository offers;
     @Mock
-    CouponRepository oldCoupons;
-    @Mock
     PasswordEncoder encoder;
 
     CommandLineRunner runner;
 
     @BeforeEach
     void setUp() {
-        runner = new DemoData().seed(users, offers, oldCoupons, encoder);
+        runner = new DemoData().seed(users, offers, encoder);
     }
 
     private List<Offer> savedOffers(int expectedCount) {
@@ -88,7 +84,7 @@ class DemoDataTest {
     // ------------------------------------------------------------------ Ajánlatok
 
     @Test
-    void seedsSixDefaultOffersWhenCatalogueAndOldCouponsAreEmpty() throws Exception {
+    void seedsSixDefaultOffersWhenCatalogueIsEmpty() throws Exception {
         runner.run();
 
         List<Offer> saved = savedOffers(6);
@@ -101,39 +97,14 @@ class DemoDataTest {
             assertThat(offer.getBrand()).isNotBlank();
             assertThat(offer.getExpiryDate()).isNotNull();
         });
-        verify(oldCoupons, never()).findAll();
     }
 
     @Test
-    void doesNotTouchOffersOrOldCouponsWhenCatalogueAlreadyHasData() throws Exception {
+    void doesNotTouchOffersWhenCatalogueAlreadyHasData() throws Exception {
         when(offers.count()).thenReturn(3L);
 
         runner.run();
 
         verify(offers, never()).save(any(Offer.class));
-        verifyNoInteractions(oldCoupons);
-    }
-
-    @Test
-    void migratesOldCouponsIntoOffersDeduplicatedByCode() throws Exception {
-        AppUser owner = new AppUser("Teszt", "teszt@kupon.hu", "hash");
-        LocalDate expiry = LocalDate.of(2027, 2, 1);
-        Coupon first = new Coupon("Első", "Első leírás", "KOD-A", expiry, "Sport", owner);
-        Coupon duplicate = new Coupon("Duplikált", "Más leírás", "KOD-A", expiry.plusDays(5), "Egyéb", owner);
-        Coupon other = new Coupon("Második", "Második leírás", "KOD-B", expiry, "Tanulás", owner);
-        when(oldCoupons.count()).thenReturn(3L);
-        when(oldCoupons.findAll()).thenReturn(List.of(first, duplicate, other));
-
-        runner.run();
-
-        List<Offer> saved = savedOffers(2);
-        assertThat(saved).extracting(Offer::getCode).containsExactly("KOD-A", "KOD-B");
-        // Azonos kód esetén az első kupon adatai maradnak meg.
-        assertThat(saved.get(0).getTitle()).isEqualTo("Első");
-        assertThat(saved.get(0).getDescription()).isEqualTo("Első leírás");
-        assertThat(saved.get(0).getExpiryDate()).isEqualTo(expiry);
-        // A régi kuponnak nincs márkája, ezért a kategória kerül a márka helyére.
-        assertThat(saved.get(0).getBrand()).isEqualTo("Sport");
-        assertThat(saved.get(1).getBrand()).isEqualTo("Tanulás");
     }
 }
