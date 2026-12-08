@@ -52,4 +52,3 @@
 2. Kilép, USER belép, az **Elérhető kuponok** fülön megtalálja az ajánlatot.
 3. **Kupon aktiválása** → átirányítás az **Aktivált kuponjaim** fülre, megjelenik a kuponkód.
 4. Második aktiválás nem készít második rekordot, mert az adatbázisban egyedi `(user_id, offer_id)` kapcsolat van.
-5. H2 Console: `SELECT * FROM COUPON_ACTIVATIONS;`
